@@ -1,0 +1,32 @@
+First approach:
+    - Get the digit count.
+    - If count = 0 or 1, then return TRUE.
+    - Continue if count > 1.
+    - If the count is even:
+        - Compare first half with second half (reversed).
+        - If equal, return TRUE.
+    - If the count is odd:
+        - Store middle digit.
+        - Compare first half with second half (reversed).
+        - If equal, return TRUE.
+    - If nothing works, return FALSE.
+
+Second approach:
+    - If the digit count is 0 or 1, return TRUE.
+    - Continue if count > 1.
+    - Run two pointers:
+        - First one runs from the first digit, forwards.
+        - Second one runs from the last digit, backswards.
+        - If they fail to be equal at any point, return FALSE.
+    - If run is completed with no errors, return TRUE.
+
+Third approach:
+    - Compare the original number with its inverse.
+    - If equal, return TRUE. Otherwise, return FALSE.
+
+Fourth approach:
+    - If the number is less than 0 (negative), return False.
+    - If the number is not 0 AND its last digit is 0, return False.
+    - Extract half of the number and reverse it.
+    - Do this with number logic, not strings.
+    - If the reversed half is equal to the other half, return True.
