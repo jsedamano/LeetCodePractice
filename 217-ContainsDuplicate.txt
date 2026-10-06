@@ -1,0 +1,26 @@
+First approach:
+    - Create a hash set
+    - Iterate through every number in the array
+        - Check if this number is already in the hash set
+            - If true, return True (end of function)
+            - If false, add the number to the hash set
+        - If we reach the end, return False (end of function)
+Note:
+    - We don't have to check if the value of that number is greater than 2, because if
+    while we are iterating through the array we find a number that is already in the hash map,
+    that means that we would increment its value by 1, but we can just return true there since
+    its value would become 2, and that's what we are looking for.
+    - In fact, we don't even need a hash map, since we only care if we have seen the number
+    already. We can just use a hash set.
+
+Second approach:
+    - Sort the array
+    - Iterate through every number in the array
+        - If nums[num] = nums[num + 1], return True (end of function)
+        - Else, continue iterating
+    - If we reach the end, return False (end of function)
+
+Third approach:
+    - Compare the lengths of the array vs the array converted to a set
+    - If they are the same, return True (end of function)
+Note: This works because a set automatically removes duplicates.
