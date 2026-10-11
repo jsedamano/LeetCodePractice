@@ -1,0 +1,25 @@
+First approach:
+    - "Should I move my buying pointer or keep it where it is?"
+    - We are going to use two pointers (sliding window)
+    - Left = Buy, Right = Sell
+    - We also need to keep track of the maxProfit
+    - Initiate Left = 0, Right = 1, maxProfit = 0
+    - Iterate through every price (use Right as a reference)
+        - If Left < Right (profitable)
+            - Calculate the profit and change maxProfit with whichever is bigger
+        - (If not: not profitable)
+            - We found our new lowest point (new day to buy)
+            - Advance Left to Right position (Left = Right)
+        - Advace Right by 1 in either case
+    - Return maxProfit
+
+Second approach:
+    - "What's the cheapest price I've seen so far, and how much could I make by selling today?"
+    - No pointers here, we are just going to keep track of min price and max profit
+    - Initialize minPrice with the first price in the list (since it is the lowest so far)
+    - Initialize maxprofit = 0
+    - Iterate through every price (for price in prices)
+        - Compare the current price with minPrice. Keep whichever is smaller
+        - Calculate the profit (current price - minPrice)
+        - Compare the profit with maxProfit. Keep whichever is bigger
+    - Return maxProfit
