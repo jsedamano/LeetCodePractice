@@ -1,0 +1,18 @@
+First Approach:
+    - We are going to use a dummy node to avoid edge cases (like adding to an empty list)
+    - We initialize a tail pointer that points to the dummy node (dummy stays fixed, tail advances)
+    - We have the two lists: list1 and list2
+    - Let's start with list1
+    - While both lists are not null (they have nodes):
+        - If the current value of list1 is lower than the current value of list2, then we can append
+        list1 to the tail, and advance list1.
+        - If not (that is, if the current value of list1 is greater or equal than the current value of
+        list2), then append list2 to the tail, and advance list2.
+        - In either case, we advance the tail.
+    - We can reach a point where we run out of nodes in one of the lists
+    - When this happens, we can just append the entire rest of the remaining list to the tail
+    - So, for example, if list1 ran out of nodes, then tail.next = list2.
+    - Return dummy.next (since that is where our new sorted list starts)
+
+Second Aproach:
+    - Same thing, but the event where one of the lists runs out of nodes is simplified in one line.
