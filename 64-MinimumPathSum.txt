@@ -1,0 +1,17 @@
+First Approach:
+    - We are going to create a new grid, which we will call the cost grid.
+    - This grid will contain the minimal cost to get to every cell.
+    - For this, we will start with the top left value, where cost = value.
+    - We need to start there, since all of the other costs depend on this top left cost.
+    - Then, we will calcualte the costs row by row, from left to right.
+    - Special cases:
+        - If the cell is on the first row, then the cost is the cost of the left cell + current value.
+        - If the cell is on the first column, then the cost is the cost of the top cell + current value.
+    - For all the other cells:
+        - Take into account the cells immediately above and to the left.
+        - Between those 2 cells, find the one with the minimum cost.
+        - Finally, add the current value of the cell.
+    - Finally, return the bottom right cell.
+
+Second Approach:
+    - Same algorithm, but to use less space, we reuse and overwrite the original grid.
