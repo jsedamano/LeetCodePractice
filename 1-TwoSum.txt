@@ -1,0 +1,18 @@
+First Approach:
+    - We can start at each index and compare if that number adds up to the target with any
+    of the other numbers.
+    - We do this for every index, comparing it to every other number.
+    - For this, we will need a nested loop: one for the current index we are in, and the other
+    to iterate through every other index after that one.
+    - When the numbers at these two indexes add up to the target, return those indexes.
+
+Second Approach:
+    - We can store every value of the array into a hashmap, where the keys will be the numbers
+    and the values will be their corresponding indexes.
+    - Start by populating the hashmap this way (if a number is repeated, then the index is 
+    updated to the latest finding, which is okay)
+    - Then, iterate through the array:
+        - Calculate the remainder we are looking for (target - nums[i])
+        - Check if the remainder is in the hashmap, and if its value is not the same as i (since
+        we can't use the same index twice)
+            - If true, then return i and the index of that value (hashmap[remainder])
