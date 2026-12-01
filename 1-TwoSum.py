@@ -31,3 +31,18 @@ def twoSum2(nums, target):
         remainder = target - nums[i]
         if remainder in hashmap and hashmap[remainder] != i:
             return [i, hashmap[remainder]]
+
+# Third Approach [O(n)]
+def twoSum3(nums, target):
+    hashmap = {}
+
+    # Iterate through the entire array
+    for i in range(len(nums)):
+        remainder = target - nums[i]
+
+        # Search for the remainder in the hashmap
+        if remainder in hashmap:
+            return [i, hashmap[remainder]]
+
+        # Add the number and index to the hashmap
+        hashmap[nums[i]] = i

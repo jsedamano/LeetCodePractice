@@ -1,4 +1,4 @@
-First Approach:
+First Approach (Brute force):
     - We can start at each index and compare if that number adds up to the target with any
     of the other numbers.
     - We do this for every index, comparing it to every other number.
@@ -6,7 +6,7 @@ First Approach:
     to iterate through every other index after that one.
     - When the numbers at these two indexes add up to the target, return those indexes.
 
-Second Approach:
+Second Approach (Two-pass hashmap):
     - We can store every value of the array into a hashmap, where the keys will be the numbers
     and the values will be their corresponding indexes.
     - Start by populating the hashmap this way (if a number is repeated, then the index is 
@@ -16,3 +16,15 @@ Second Approach:
         - Check if the remainder is in the hashmap, and if its value is not the same as i (since
         we can't use the same index twice)
             - If true, then return i and the index of that value (hashmap[remainder])
+Note: This is technically O(n + n), but that is still O(n)
+
+Third Approach (One-pass hashmap):
+    - Same idea as the second approach, but we do only one pass through the numbers array.
+    - Create an empty hashmap, then iterate through the array:
+        - Calculate the remainder we are looking for (target - nums[i])
+        - Check if the remainder is in the hashmap
+            - If true, then return i and the index of that value (hashmap[remainder])
+        - Otherwise, add the number and its index to the hashmap
+    - By checking for the remainder before inserting the current number, we avoid using the
+    same element twice.
+Note: This is technically better than the second approach, since it is just O(n)
