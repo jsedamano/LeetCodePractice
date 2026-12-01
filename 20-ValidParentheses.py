@@ -105,3 +105,57 @@ def isValid4(s):
 
     # Checks if the stack is empty
     return not stack
+
+
+# --------------------------------
+# Tests
+def test_solution():
+    test_cases = [
+        ("()", True),
+        ("{}", True),
+        ("[]", True),
+        ("()[]{}", True),
+        ("(]", False),
+        ("(}", False),
+        ("[)", False),
+        ("([)]", False),
+        ("([])", True),
+        ("({[]})", True),
+        ("{[()]}", True),
+        ("{[(])}", False),
+        ("((()))", True),
+        ("((((()))))", True),
+        ("()()()()()", True),
+        ("({})[()]", True),
+        ("((())", False),
+        ("(()))", False),
+        ("(((", False),
+        (")))", False),
+        (")(", False),
+        ("(", False),
+        ("]", False),
+        ("", True),
+        ("()[]{}(", False),
+        ("()[]{}]", False),
+        ("(" * 1000 + ")" * 1000, True),
+        ("(" * 1000 + ")" * 999, False),
+        ("()[]{}" * 1000, True),
+        ("(" * 1000 + "]" * 1000, False),
+    ]
+
+    functions = [
+        isValid1,
+        isValid2,
+        isValid3,
+        isValid4
+    ]
+
+    for s, expected in test_cases:
+        for fn in functions:
+            result = fn(s)
+            assert result == expected, \
+                f"❌ {fn.__name__} failed for s={s}: expected {expected}, got {result}"
+
+    print("✅ All tests passed!")
+
+test_solution()
