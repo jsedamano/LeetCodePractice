@@ -1,0 +1,41 @@
+First Approach (Brute force):
+    - First, we check that both strings have the same length (if they don't, then
+    they can't be anagrams).
+    - Iterate through every character in the first string:
+        - If the count of that character differs from the count of that same character
+        in the second string, then they can't be anagrams.
+    - If none of those conditions is met, then both strings must be anagrams.
+Note: This is O(n^2) since each .count() traverses the entire string.
+
+Second Approach (Sorting):
+    - Sort both strings. If they match, then they must be anagrams.
+Note: This is O(n log n) since each .sorted() has a time complexity of O(n log n). Therefore,
+(n log n) + (n log n) + (n) [from comparing both sorted lists] = O(n log n).
+
+Third Approach (Two hashmaps):
+    - First, we check that both strings have the same length (if they don't, then
+    they can't be anagrams).
+    - Create two empty hashmaps and populate them with the letters of each string (the
+    key is the letter and the value is the count).
+    - Finally, compare if they are the same (if they are, then they must be anagrams).
+
+Fourth Approach (Two hashmaps, simplified):
+    - Same idea as the third approach, however now we use .get() to populate the hashmaps.
+    - For each character in each string:
+        - hashmap[char] = hashmap.get(char, 0) + 1
+        - dictionary.get(key, default_value): If "key" exists, then it returns its associated
+        value. Otherwise, it returns "default_value".
+        - In this case, if the character exists in the hashmap, then it returns its current
+        value. Otherwise, it returns 0. In both cases, it increments the value by 1.
+
+Fifth Approach (One hashmap):
+    - First, we check that both strings have the same length (if they don't, then
+    they can't be anagrams).
+    - Create an empty hashmap and populate it with the letters of one string.
+    - Then, iterate through each char in the second string:
+        - If that char is not in the hashmap or its value is 0, then the strings can't be
+        anagrams (since they need to have the same amount of characters).
+        - If the char is in the hashmap and its value is greater than 0, then decrement its
+        value by 1 (so we can keep track of the exact character count)
+    - If both strings are anagrams, then all the values in the hashmap will be zero after the 
+    loop is completed.
