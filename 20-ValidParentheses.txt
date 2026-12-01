@@ -1,0 +1,42 @@
+First Approach (Brute force):
+    - We can keep deleting adjacent matching parentheses pairs until no more valid pairs 
+    can be removed.
+    - In the worst case, only one pair is removed per iteration, resulting in n/2 iterations, 
+    which is O(n).
+    - Each iteration takes up to O(n) time because in and replace() may traverse the entire string.
+    - Therefore, O(n) × O(n) = O(n²).
+    - The best case would be something like "()()()()()", with O(n).
+    - The worst case would be something like "((((()))))", with O(n^2).
+    - The string is valid if it is empty at the end.
+
+Second Approach (Stack with conditionals):
+    - Store the opening and closing parentheses in order and in separate arrays.
+    - Create an empty stack.
+    - Iterate through the string:
+        - If the character is an opening parentheses, push it to the stack.
+        - If not (it is a closing parentheses):
+            - Check if the stack is empty (if it is, then the string is invalid).
+            - Store the top of the stack (top = stack.pop()).
+            - The current character (closing) should complement the top of the stack (opening).
+                - If they are not the same, then the string is invalid.
+    - After the for loop, if the string is valid, the stack should be empty.
+
+Third Approach (Stack with simplified comparison):
+    - Same idea as the second approach, but the comparison is made with .index().
+    - .index() returns the position of the first occurrence of an element in a list.
+    - Therefore, opening.index(top) should be the same as closing.index(char) for the
+    string to be valid.
+
+Fourth Approach (Stack + Hashmap):
+    - Create a hashmap with closing parentheses as keys and opening parentheses as values.
+    - Create an empty stack.
+    - Iterate through the string:
+        - If the character is in the hashmap (closing parentheses):
+            - The string is invalid if the stack is empty or if the top of the stack doesn't
+            match with the current character.
+                - For this, we can use [-1] to "peek" the top of the stack, and parentheses[char]
+                to get the matching opening parentheses.
+            - If they match, remove the successfully matched parentheses.
+        - Else (opening parentheses):
+            - Push the character into the stack.
+    - After the for loop, if the string is valid, the stack should be empty.
