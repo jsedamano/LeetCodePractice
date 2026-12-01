@@ -115,3 +115,63 @@ class Solution {
     }
 
 }
+
+
+// --------------------------------
+// Tests (execute with "swift 242-ValidAnagram.swift")
+func testSolution() {
+    let solution = Solution()
+
+    let testCases: [(String, String, Bool)] = [
+        ("anagram", "nagaram", true),
+        ("rat", "car", false),
+        ("a", "a", true),
+        ("a", "b", false),
+        ("ab", "ba", true),
+        ("ab", "ac", false),
+        ("abc", "cba", true),
+        ("abc", "abcd", false),
+        ("abcd", "abc", false),
+        ("aabb", "bbaa", true),
+        ("aabb", "aaab", false),
+        ("aaaa", "aaaa", true),
+        ("aaaa", "aaab", false),
+        ("listen", "silent", true),
+        ("hello", "world", false),
+        ("binary", "brainy", true),
+        ("aacc", "ccac", false),
+        ("abcde", "edcba", true),
+        ("abcde", "abcdf", false),
+        ("", "", true),
+        ("a", "", false),
+        ("", "a", false),
+        ("abcdefghijklmnopqrstuvwxyz",
+         "zyxwvutsrqponmlkjihgfedcba", true),
+        (String(repeating: "a", count: 1000) +
+         String(repeating: "b", count: 1000),
+         String(repeating: "b", count: 1000) +
+         String(repeating: "a", count: 1000), true),
+        (String(repeating: "a", count: 1000) + "b",
+         String(repeating: "a", count: 1001), false)
+    ]
+
+    let functions: [(String, (String, String) -> Bool)] = [
+        ("isAnagram1", solution.isAnagram1),
+        ("isAnagram2", solution.isAnagram2),
+        ("isAnagram3", solution.isAnagram3),
+        ("isAnagram4", solution.isAnagram4)
+    ]
+
+    for (s, t, expected) in testCases {
+        for (name, fn) in functions {
+            let result = fn(s, t)
+
+            assert(result == expected,
+                "❌ \(name) failed for s=\(s), t=\(t): expected \(expected), got \(result)")
+        }
+    }
+
+    print("✅ All tests passed!")
+}
+
+testSolution()
